@@ -1,0 +1,58 @@
+.profile-page { min-height: 100vh; display: flex; flex-direction: column; }
+.profile-header { position: relative; }
+.profile-nav { display: flex; align-items: center; gap: 28px; font-size: 12px; font-weight: 600; }
+.profile-nav a:hover { opacity: .6; }
+.profile-nav .profile-back { padding: 11px 15px; border: 1px solid var(--ink); border-radius: 30px; }
+.profile-main { flex: 1; }
+.profile-hero { padding-top: 81px; padding-bottom: 78px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 75px; }
+.profile-breadcrumb { margin-bottom: 34px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+.profile-breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+.profile-breadcrumb span { padding-inline: 8px; }
+.profile-number { margin-bottom: 16px; color: var(--muted); font: 11px var(--mono); }
+.profile-hero h1 { margin: 0; font: 600 clamp(56px, 8vw, 92px)/.95 var(--display); letter-spacing: -.085em; }
+.profile-role { display: inline-block; margin-top: 23px; padding: 9px 13px; border: 1px solid var(--ink); border-radius: 30px; font-size: 12px; }
+.profile-intro { max-width: 430px; margin: 25px 0 0; color: #5e615a; font-size: 15px; line-height: 1.75; }
+.profile-art { min-height: 390px; position: relative; display: grid; place-items: center; overflow: hidden; background: var(--profile-bg, #dbe6ca); }
+.profile-art::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border: 1px solid rgba(32,35,31,.45); border-radius: 50%; }
+.profile-art::after { content: ""; position: absolute; width: 57%; aspect-ratio: 1; border: 1px solid rgba(32,35,31,.4); border-radius: 50%; }
+.profile-art-initials { z-index: 1; color: var(--profile-ink, #303e2b); font: 700 clamp(90px, 13vw, 150px)/1 var(--serif); letter-spacing: -.12em; transform: rotate(-8deg); }
+.profile-art-note { position: absolute; z-index: 2; top: 20px; left: 21px; font: 9px/1.5 var(--mono); text-transform: uppercase; }
+.profile-art-index { position: absolute; z-index: 2; right: 20px; bottom: 20px; font: 9px var(--mono); }
+.profile-content { padding-block: 70px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.profile-content .eyebrow { margin-bottom: 16px; }
+.profile-content h2 { font-size: 37px; }
+.profile-bio { max-width: 500px; margin: 18px 0 0; color: #5e615a; font-size: 14px; line-height: 1.8; }
+.profile-detail-title { margin: 0 0 15px; font: 11px var(--mono); text-transform: uppercase; }
+.profile-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-tags span { border: 1px solid var(--line); border-radius: 20px; padding: 8px 11px; font-size: 11px; }
+.profile-project { margin-top: 30px; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.profile-project span { display: block; margin-bottom: 8px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+.profile-project a { font: 600 18px var(--display); letter-spacing: -.04em; }
+.profile-project a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.profile-contact { margin-bottom: 65px; padding: 28px 30px; background: var(--green); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.profile-contact p { margin: 0; font: 500 20px var(--display); letter-spacing: -.04em; }
+.profile-contact a { padding: 12px 15px; background: var(--ink); color: var(--paper); font-size: 11px; white-space: nowrap; }
+.profile-contact a span { margin-left: 12px; color: var(--green); }
+.profile-footer { border-top: 1px solid var(--line); }
+.profile-art--alex { --profile-bg: #f1a08a; --profile-ink: #303e2b; }
+.profile-art--jordan { --profile-bg: #d3c3e3; --profile-ink: #453b56; }
+.profile-art--sam { --profile-bg: #bdd2b7; --profile-ink: #35523d; }
+.profile-art--taylor { --profile-bg: #e3c855; --profile-ink: #354331; }
+.profile-art--morgan { --profile-bg: #efc7a2; --profile-ink: #6b4234; }
+.profile-art--casey { --profile-bg: #b7d5d9; --profile-ink: #31535b; }
+
+@media (max-width: 700px) {
+  .profile-header { padding-inline: 20px; }
+  .profile-nav { gap: 16px; font-size: 11px; }
+  .profile-nav .profile-back { padding: 9px 12px; }
+  .profile-hero { padding-top: 49px; padding-bottom: 54px; grid-template-columns: 1fr; gap: 32px; }
+  .profile-breadcrumb { margin-bottom: 27px; }
+  .profile-hero h1 { font-size: clamp(56px, 14vw, 76px); }
+  .profile-intro { font-size: 14px; }
+  .profile-art { min-height: 290px; }
+  .profile-art-initials { font-size: 120px; }
+  .profile-content { padding-block: 46px; grid-template-columns: 1fr; gap: 35px; }
+  .profile-content h2 { font-size: 32px; }
+  .profile-contact { margin-bottom: 40px; padding: 22px; align-items: flex-start; flex-direction: column; }
+  .profile-contact p { font-size: 18px; }
+}

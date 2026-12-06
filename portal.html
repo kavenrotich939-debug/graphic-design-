@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Client Portal — Goodside Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/portal.js" defer></script>
+</head>
+<body class="portal-page" data-theme="light">
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Goodside Studio home"><span class="wordmark-icon" aria-hidden="true">g.</span><span>goodside<span class="wordmark-studio">®</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="team.html">Our team</a><a href="contact.html">Contact</a><a class="nav-cta" href="portal.html" aria-current="page">Client portal <span aria-hidden="true">↗</span></a><button class="site-theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark theme</button>
+    </nav>
+  </header>
+  <main class="portal-main">
+    <section class="portal-login" id="portal-login">
+      <div class="portal-login-copy"><p class="eyebrow">Goodside client area · Interactive demo</p><h1>Your work,<br><em>all in one place.</em></h1><p>Complete this access request form to preview a sample workspace. Explore project progress, studio updates, approvals, and project requests.</p></div>
+      <form class="portal-login-form" id="portal-login-form">
+        <p class="portal-form-title">Request client access</p>
+        <label for="portal-name">Full name<input id="portal-name" name="name" autocomplete="name" placeholder="Your name" required minlength="2"></label>
+        <label for="portal-email">Email address<input id="portal-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+        <label for="portal-company">Company or organization<input id="portal-company" name="company" autocomplete="organization" placeholder="Your organization" required minlength="2"></label>
+        <label for="portal-interest">What are you interested in?
+          <select id="portal-interest" name="interest" required>
+            <option value="">Choose an area</option><option>Brand identity</option><option>Digital experience</option><option>Packaging &amp; print</option><option>Something else</option>
+          </select>
+        </label>
+        <button class="portal-primary-button" type="submit">Continue to demo <span>↗</span></button>
+        <p class="portal-demo-note">Demo only: this does not create an account, send an access request, or grant real access. Use sample details. Contact fields are not sent or saved; project demo data stays in this browser.</p>
+      </form>
+    </section>
+    <section class="portal-dashboard" id="portal-dashboard" hidden>
+      <aside class="portal-sidebar">
+        <p class="eyebrow">Client portal demo</p>
+        <div class="portal-client"><span class="portal-avatar" id="portal-avatar">C</span><div><strong id="portal-client-name">Demo client</strong><small>Sample workspace</small></div></div>
+        <nav class="portal-side-nav" aria-label="Portal navigation"><button type="button" class="is-active" data-view="projects">Projects</button><button type="button" data-view="messages">Studio updates</button></nav>
+        <button class="portal-signout" id="portal-signout" type="button">Exit demo</button>
+      </aside>
+      <div class="portal-content">
+        <header class="portal-title-row"><div><p class="eyebrow" id="portal-greeting">Good to see you</p><h1 id="portal-heading">Your projects</h1></div><button class="portal-primary-button" id="new-project-button" type="button">New project <span>＋</span></button></header>
+        <p class="portal-demo-banner" role="note">Sample workspace. Project requests, approvals, and updates are only simulated here; nothing is sent to the studio.</p>
+        <section id="portal-projects-view"><div class="portal-project-summary" id="portal-project-summary"></div><div class="portal-project-list" id="portal-project-list"></div></section>
+        <section id="portal-messages-view" hidden><div class="portal-updates" id="portal-updates"></div></section>
+      </div>
+    </section>
+  </main>
+  <dialog class="portal-dialog" id="project-dialog">
+    <form id="project-form">
+      <div class="portal-dialog-heading"><div><p class="eyebrow">Start a collaboration</p><h2>New project</h2></div><button type="button" class="portal-close" id="project-dialog-close" aria-label="Close">×</button></div>
+      <label>Project name<input name="title" required minlength="3" placeholder="Your brand or project name"></label>
+      <label>Your name<input name="contactName" autocomplete="name" required minlength="2" placeholder="Your name"></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+      <label>Company or organization<input name="company" autocomplete="organization" required minlength="2" placeholder="Your organization"></label>
+      <label>Service<select name="service" required><option value="">Choose a service</option><option>Brand identity</option><option>Digital experience</option><option>Packaging & print</option></select></label>
+      <label>Project details<textarea name="details" required minlength="10" rows="5" placeholder="Tell us what you are planning"></textarea></label>
+      <label>Choose files for the preview<input name="files" type="file" multiple><span class="portal-field-note">File names will appear in the demo; files are not uploaded.</span></label>
+      <button class="portal-primary-button" type="submit">Add demo project <span>↗</span></button>
+    </form>
+  </dialog>
+</body>
+</html>

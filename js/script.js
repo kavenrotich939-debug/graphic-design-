@@ -70,7 +70,7 @@ function renderPortfolio(portfolio) {
     card.dataset.category = project.category;
 
     const link = document.createElement("a");
-    link.href = "#quote";
+    link.href = "contact.html#quote";
     link.setAttribute("aria-label", `Ask us about a project like ${project.title}`);
     link.append(createArtwork(project));
 
@@ -145,7 +145,7 @@ function renderPricing(serviceData) {
     plan.features.forEach((feature) => features.append(createTextElement("li", "", feature)));
     card.append(features);
     const link = createTextElement("a", "pricing-link", "Get a quote ↗");
-    link.href = "#quote";
+    link.href = "contact.html#quote";
     card.append(link);
     pricingTable.append(card);
   });
@@ -266,11 +266,13 @@ function setupQuoteForm() {
     const serviceNames = selectedServices
       .map((input) => serviceData.services.find((service) => service.id === input.value)?.name)
       .filter(Boolean);
+    const estimatedMinimum = selectedServices.reduce((total, input) => total + Number(input.dataset.price), 0);
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${phone}`,
       `Services: ${serviceNames.join(", ")}`,
+      `Estimated project minimum: ${formatKES(estimatedMinimum)}+`,
       `Approximate budget: ${budget}`,
       `Ideal start: ${timeline}`,
       "",

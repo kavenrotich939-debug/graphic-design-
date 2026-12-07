@@ -1,3 +1,10 @@
+function createProfileTextElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
 function setProfileHeading(heading, text) {
   const [firstLine, ...rest] = text.split("\n");
   heading.replaceChildren(document.createTextNode(firstLine));
@@ -8,9 +15,45 @@ function setProfileHeading(heading, text) {
   }
 }
 
+function renderMemberProjects(member, portfolio) {
+  const projects = portfolio.projects.filter((project) => project.creativeId === member.id);
+  if (!projects.length) return;
+
+  const section = document.createElement("section");
+  section.className = "profile-work section-wrap";
+  section.setAttribute("aria-labelledby", "profile-work-title");
+  const heading = document.createElement("div");
+  heading.className = "profile-work-heading";
+  heading.append(
+    createProfileTextElement("p", "eyebrow", "Selected collaborations"),
+    createProfileTextElement("h2", "", `Work with ${member.name.split(" ")[0]}`)
+  );
+  heading.querySelector("h2").id = "profile-work-title";
+
+  const grid = document.createElement("div");
+  grid.className = "profile-work-grid";
+  projects.forEach((project) => {
+    const category = portfolio.categories.find((item) => item.id === project.category);
+    const link = document.createElement("a");
+    link.className = "profile-work-card";
+    link.href = `../project.html?id=${encodeURIComponent(project.id)}`;
+    link.append(
+      createProfileTextElement("span", "profile-work-meta", `${category ? category.label : project.category} · ${project.year}`),
+      createProfileTextElement("strong", "", project.title),
+      createProfileTextElement("span", "profile-work-summary", project.summary),
+      createProfileTextElement("span", "profile-work-action", "Read case study ↗")
+    );
+    grid.append(link);
+  });
+
+  section.append(heading, grid);
+  document.querySelector(".profile-content").insertAdjacentElement("afterend", section);
+}
+
 function loadProfile() {
-  const teamData = window.goodsideData && window.goodsideData.team;
-  if (!teamData) throw new Error("Team profiles could not be loaded.");
+  const siteData = window.goodsideData;
+  const teamData = siteData && siteData.team;
+  if (!teamData || !siteData.portfolio) throw new Error("Team profiles could not be loaded.");
   const memberIndex = teamData.members.findIndex((member) => member.id === document.body.dataset.memberId);
   if (memberIndex < 0) throw new Error("This team profile could not be found.");
 
@@ -45,6 +88,7 @@ function loadProfile() {
     tag.textContent = area;
     focusTags.append(tag);
   });
+  renderMemberProjects(member, siteData.portfolio);
 
   const projectLabel = document.querySelector(".profile-project > span");
   const projectLink = document.querySelector(".profile-project a");

@@ -29,6 +29,17 @@
 .profile-project span { display: block; margin-bottom: 8px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
 .profile-project a { font: 600 18px var(--display); letter-spacing: -.04em; }
 .profile-project a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.profile-work { padding-block: 0 70px; }
+.profile-work-heading { margin-bottom: 22px; }
+.profile-work-heading .eyebrow { margin-bottom: 10px; }
+.profile-work-heading h2 { font-size: clamp(32px, 4vw, 46px); }
+.profile-work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.profile-work-card { min-width: 0; min-height: 190px; padding: 18px; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .2s ease, border-color .2s ease; }
+.profile-work-card:hover { transform: translateY(-3px); border-color: var(--ink); }
+.profile-work-meta { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+.profile-work-card strong { margin-top: 16px; font: 600 19px var(--display); letter-spacing: -.04em; }
+.profile-work-summary { margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.profile-work-action { margin-top: auto; padding-top: 16px; font-size: 10px; font-weight: 600; }
 .profile-contact { margin-bottom: 65px; padding: 28px 30px; background: var(--green); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .profile-contact p { margin: 0; font: 500 20px var(--display); letter-spacing: -.04em; }
 .profile-contact a { padding: 12px 15px; background: var(--ink); color: var(--paper); font-size: 11px; white-space: nowrap; }
@@ -53,6 +64,9 @@
   .profile-art-initials { font-size: 120px; }
   .profile-content { padding-block: 46px; grid-template-columns: 1fr; gap: 35px; }
   .profile-content h2 { font-size: 32px; }
+  .profile-work { padding-bottom: 45px; }
+  .profile-work-grid { grid-template-columns: 1fr; }
+  .profile-work-card { min-height: 0; }
   .profile-contact { margin-bottom: 40px; padding: 22px; align-items: flex-start; flex-direction: column; }
   .profile-contact p { font-size: 18px; }
 }

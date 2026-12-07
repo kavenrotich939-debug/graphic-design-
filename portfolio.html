@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
+  <script src="js/favorites.js" defer></script>
   <script src="js/script.js" defer></script>
   <script src="js/theme.js" defer></script>
 </head>
@@ -24,12 +25,38 @@
   <main>
     <section class="work-section section-wrap section-pad">
       <div class="section-heading">
-        <div><p class="eyebrow">Selected work</p><h1>Made with <em>intention.</em></h1></div>
-        <p class="section-intro">A few recent collaborations with people we’re glad to know.</p>
+        <div><p class="eyebrow">Selected work · 2023—2026</p><h1>Good ideas,<br><em>given shape.</em></h1></div>
+        <p class="section-intro">Independent thinking, thoughtful design, and good people making things that matter.</p>
       </div>
-      <div class="filter-row" id="project-filters" role="group" aria-label="Filter portfolio projects" data-loading></div>
+      <div class="portfolio-overview">
+        <p>Small team. Full picture. Every project starts with a good conversation and ends with work built to last.</p>
+        <div class="portfolio-facts">
+          <div><strong id="project-total">—</strong><span>Selected projects</span></div>
+          <div><strong>03</strong><span>Creative practices</span></div>
+        </div>
+      </div>
+      <div class="portfolio-controls">
+        <div class="filter-row" id="project-filters" role="group" aria-label="Filter portfolio projects" data-loading></div>
+        <div class="portfolio-tools">
+          <label class="portfolio-search" for="project-search">
+            <span>Search work</span>
+            <input id="project-search" type="search" placeholder="Name, service, or idea" autocomplete="off">
+          </label>
+          <label class="portfolio-sort" for="project-sort">
+            <span>Sort by</span>
+            <select id="project-sort">
+              <option value="recent">Most recent</option>
+              <option value="oldest">Oldest</option>
+              <option value="alphabetical">A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="portfolio-saved-note">Save projects to revisit them later. Favorites stay in this browser.</p>
+      <p class="favorite-status" id="favorite-status" role="status" aria-live="polite"></p>
+      <p class="portfolio-results" id="project-results" aria-live="polite" data-loading>Loading selected projects…</p>
       <div class="project-grid" id="project-grid" aria-live="polite" data-loading></div>
-      <p class="filter-empty" id="project-empty" hidden>No projects in this category just yet. Check back soon.</p>
+      <p class="filter-empty" id="project-empty" hidden>No projects match those filters. Try another search or category.</p>
     </section>
   </main>
   <p class="data-error section-wrap" id="data-error" role="alert" hidden></p>

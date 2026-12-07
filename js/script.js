@@ -38,6 +38,27 @@ function createArtwork(project) {
     art.append(createTextElement("span", "sunday-sun", ""));
     art.append(createTextElement("span", "sunday-title", project.mark));
     art.append(createTextElement("span", "sunday-note", project.submark));
+  } else if (project.artwork === "morrow") {
+    art.append(
+      createTextElement("span", "morrow-kicker", project.kicker),
+      createTextElement("span", "morrow-sun", "")
+    );
+    art.append(createTextElement("span", "morrow-title", project.mark));
+    art.append(createTextElement("span", "morrow-note", project.submark));
+  } else if (project.artwork === "tide") {
+    art.append(
+      createTextElement("span", "tide-kicker", project.kicker),
+      createTextElement("span", "tide-rings", "")
+    );
+    art.append(createTextElement("span", "tide-title", project.mark));
+    art.append(createTextElement("span", "tide-note", project.submark));
+  } else if (project.artwork === "common") {
+    art.append(
+      createTextElement("span", "common-kicker", project.kicker),
+      createTextElement("span", "common-orbit", "")
+    );
+    art.append(createTextElement("span", "common-title", project.mark));
+    art.append(createTextElement("span", "common-note", project.submark));
   }
 
   art.append(createTextElement("span", "art-number", project.number));
@@ -48,63 +69,159 @@ function renderPortfolio(portfolio) {
   const filters = document.querySelector("#project-filters");
   const grid = document.querySelector("#project-grid");
   const emptyState = document.querySelector("#project-empty");
-  const filterOptions = [{ id: "all", label: "All projects" }, ...portfolio.categories];
+  const searchInput = document.querySelector("#project-search");
+  const sortSelect = document.querySelector("#project-sort");
+  const results = document.querySelector("#project-results");
+  const projectTotal = document.querySelector("#project-total");
+  const favoriteStatus = document.querySelector("#favorite-status");
+  const storedFavorites = window.goodsideFavorites.read();
+  let favorites = storedFavorites.ids;
+  const filterOptions = [
+    { id: "all", label: "All projects" },
+    ...portfolio.categories,
+    { id: "saved", label: "Saved" }
+  ];
+  let activeCategory = "all";
+
+  if (storedFavorites.error) {
+    favoriteStatus.textContent = "Saved projects could not be loaded from this browser.";
+  }
 
   filters.replaceChildren();
-  filterOptions.forEach((category, index) => {
-    const button = createTextElement("button", `filter-button${index === 0 ? " is-active" : ""}`, category.label);
+  filterOptions.forEach((category) => {
+    const count = category.id === "all"
+      ? portfolio.projects.length
+      : category.id === "saved"
+        ? portfolio.projects.filter((project) => favorites.has(project.id)).length
+        : portfolio.projects.filter((project) => project.category === category.id).length;
+    const button = createTextElement("button", `filter-button${category.id === "all" ? " is-active" : ""}`, category.label);
     button.type = "button";
     button.dataset.filter = category.id;
-    button.setAttribute("aria-pressed", String(index === 0));
-    if (index === 0) {
-      const count = createTextElement("span", "", String(portfolio.projects.length).padStart(2, "0"));
-      button.append(document.createTextNode(" "), count);
-    }
+    button.setAttribute("aria-pressed", String(category.id === "all"));
+    button.append(document.createTextNode(" "), createTextElement("span", "", String(count).padStart(2, "0")));
     filters.append(button);
   });
 
-  grid.replaceChildren();
-  portfolio.projects.forEach((project) => {
+  projectTotal.textContent = String(portfolio.projects.length).padStart(2, "0");
+
+  const renderProject = (project) => {
     const card = document.createElement("article");
     card.className = `project-card${project.featured ? " project-large" : ""}`;
     card.dataset.category = project.category;
+    const projectUrl = `project.html?id=${encodeURIComponent(project.id)}`;
 
-    const link = document.createElement("a");
-    link.href = "contact.html#quote";
-    link.setAttribute("aria-label", `Ask us about a project like ${project.title}`);
-    link.append(createArtwork(project));
+    const openLink = document.createElement("a");
+    openLink.className = "project-art-link";
+    openLink.href = projectUrl;
+    openLink.setAttribute("aria-label", `Read the ${project.title} case study`);
+    openLink.append(
+      createArtwork(project),
+      createTextElement("span", "project-art-action", "Read the case study ↗")
+    );
 
+    const category = portfolio.categories.find((item) => item.id === project.category);
     const meta = document.createElement("div");
     meta.className = "project-meta";
-    const copy = document.createElement("div");
-    copy.append(
-      createTextElement("h3", "", project.title),
-      createTextElement("p", "", project.services)
+    meta.append(
+      createTextElement("span", "project-category", category ? category.label : project.category),
+      createTextElement("span", "project-year", String(project.year))
     );
-    meta.append(copy, createTextElement("span", "project-year", String(project.year)));
-    card.append(link, meta);
+
+    const title = document.createElement("h3");
+    title.className = "project-title";
+    const titleLink = createTextElement("a", "project-title-link", project.title);
+    titleLink.href = projectUrl;
+    title.append(titleLink);
+    const services = createTextElement("p", "project-services", project.services);
+    const summary = createTextElement("p", "project-summary", project.summary);
+    const favoriteButton = createTextElement("button", "favorite-toggle", favorites.has(project.id) ? "★ Saved" : "☆ Save");
+    favoriteButton.type = "button";
+    favoriteButton.dataset.favoriteId = project.id;
+    favoriteButton.setAttribute("aria-pressed", String(favorites.has(project.id)));
+    favoriteButton.setAttribute("aria-label", favorites.has(project.id)
+      ? `Remove ${project.title} from saved projects`
+      : `Save ${project.title}`);
+    meta.append(favoriteButton);
+    const inquiry = createTextElement("a", "project-inquiry", "Explore case study ↗");
+    inquiry.href = projectUrl;
+    card.append(openLink, meta, title, services, summary, inquiry);
     grid.append(card);
+  };
+
+  const applyFilters = () => {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    const sortOrder = sortSelect.value;
+    const visibleProjects = portfolio.projects.filter((project) => {
+      const matchesCategory = activeCategory === "all"
+        || (activeCategory === "saved" ? favorites.has(project.id) : project.category === activeCategory);
+      const categoryLabel = portfolio.categories.find((item) => item.id === project.category)?.label || "";
+      const searchableText = `${project.title} ${project.services} ${project.summary} ${categoryLabel}`.toLocaleLowerCase();
+      return matchesCategory && searchableText.includes(query);
+    });
+
+    visibleProjects.sort((first, second) => {
+      if (sortOrder === "alphabetical") return first.title.localeCompare(second.title);
+      if (sortOrder === "oldest") return first.year - second.year || first.title.localeCompare(second.title);
+      return second.year - first.year || first.title.localeCompare(second.title);
+    });
+
+    grid.replaceChildren();
+    visibleProjects.forEach(renderProject);
+    emptyState.hidden = visibleProjects.length > 0;
+    results.textContent = `Showing ${visibleProjects.length} of ${portfolio.projects.length} projects`;
+  };
+
+  grid.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-favorite-id]");
+    if (!button) return;
+    const project = portfolio.projects.find((item) => item.id === button.dataset.favoriteId);
+    if (!project) return;
+
+    const updatedFavorites = new Set(favorites);
+    const isSaved = updatedFavorites.has(project.id);
+    if (isSaved) updatedFavorites.delete(project.id);
+    else updatedFavorites.add(project.id);
+
+    const error = window.goodsideFavorites.save(updatedFavorites);
+    if (error) {
+      favoriteStatus.textContent = `Could not save ${project.title} in this browser.`;
+      return;
+    }
+
+    favorites = updatedFavorites;
+    favoriteStatus.textContent = `${project.title} ${isSaved ? "removed from" : "saved to"} your saved projects.`;
+    grid.querySelectorAll("button[data-favorite-id]").forEach((favoriteButton) => {
+      const savedProject = portfolio.projects.find((item) => item.id === favoriteButton.dataset.favoriteId);
+      if (!savedProject) return;
+      const saved = favorites.has(savedProject.id);
+      favoriteButton.textContent = saved ? "★ Saved" : "☆ Save";
+      favoriteButton.setAttribute("aria-pressed", String(saved));
+      favoriteButton.setAttribute("aria-label", saved
+        ? `Remove ${savedProject.title} from saved projects`
+        : `Save ${savedProject.title}`);
+    });
+
+    const savedCount = portfolio.projects.filter((item) => favorites.has(item.id)).length;
+    filters.querySelector('button[data-filter="saved"] span').textContent = String(savedCount).padStart(2, "0");
+    if (activeCategory === "saved") applyFilters();
   });
 
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-filter]");
     if (!button) return;
-    let visibleCount = 0;
+    activeCategory = button.dataset.filter;
 
     filters.querySelectorAll("button").forEach((filter) => {
       const active = filter === button;
       filter.classList.toggle("is-active", active);
       filter.setAttribute("aria-pressed", String(active));
     });
-
-    grid.querySelectorAll(".project-card").forEach((card) => {
-      const visible = button.dataset.filter === "all" || card.dataset.category === button.dataset.filter;
-      card.hidden = !visible;
-      if (visible) visibleCount += 1;
-    });
-
-    emptyState.hidden = visibleCount > 0;
+    applyFilters();
   });
+
+  searchInput.addEventListener("input", applyFilters);
+  sortSelect.addEventListener("change", applyFilters);
+  applyFilters();
 }
 
 function renderServices(serviceData) {

@@ -326,6 +326,8 @@ function setFieldError(field, message, statusElement) {
   statusElement.textContent = message;
   statusElement.className = "form-message is-error";
   field.setAttribute("aria-invalid", "true");
+  field.setCustomValidity(message);
+  field.reportValidity();
   field.focus();
 }
 

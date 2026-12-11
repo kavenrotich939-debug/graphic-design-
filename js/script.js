@@ -246,8 +246,8 @@ function renderServices(serviceData) {
 }
 
 function renderPricing(serviceData) {
-  const container = document.querySelector("#pricing-table");
-  container.replaceChildren();
+  const pricingTable = document.querySelector("#pricing-table");
+  pricingTable.replaceChildren();
 
   serviceData.packages.forEach((plan) => {
     const card = document.createElement("article");

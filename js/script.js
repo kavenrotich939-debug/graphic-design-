@@ -246,8 +246,8 @@ function renderServices(serviceData) {
 }
 
 function renderPricing(serviceData) {
-  const pricingTable = document.querySelector("#pricing-table");
-  pricingTable.replaceChildren();
+  const container = document.querySelector("#pricing-table");
+  container.replaceChildren();
 
   serviceData.packages.forEach((plan) => {
     const card = document.createElement("article");
@@ -326,8 +326,6 @@ function setFieldError(field, message, statusElement) {
   statusElement.textContent = message;
   statusElement.className = "form-message is-error";
   field.setAttribute("aria-invalid", "true");
-  field.setCustomValidity(message);
-  field.reportValidity();
   field.focus();
 }
 

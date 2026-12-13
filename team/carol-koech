@@ -1,0 +1,95 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Carol Koech — Goodside Studio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body class="profile-page" data-member-id="carol-koech">
+
+<header class="site-header profile-header">
+  <a class="wordmark" href="../index.html">
+    <span class="wordmark-icon">g.</span>
+    <span>goodside®</span>
+  </a>
+  <nav class="profile-nav">
+    <a href="../portfolio.html">Work</a>
+    <a class="profile-back" href="../team.html">← Meet the team</a>
+  </nav>
+</header>
+
+<main class="profile-main">
+  <section class="profile-hero section-wrap">
+    <div>
+      <p class="profile-breadcrumb">
+        <a href="../index.html">Goodside</a> /
+        <a href="../team.html">Our people</a>
+      </p>
+      <p class="profile-number">TEAM MEMBER 03 / 03</p>
+      <h1>Carol<br>Koech</h1>
+      <span class="profile-role">Web Development & Project Coordinator</span>
+      <p class="profile-intro">
+        Carol helps bring the website together through development and project coordination.
+      </p>
+    </div>
+
+    <div class="profile-art profile-art--sam">
+      <span class="profile-art-note">TURNING IDEAS<br>INTO REALITY</span>
+      <span class="profile-art-initials">CK</span>
+      <span class="profile-art-index">03 — 03</span>
+    </div>
+  </section>
+
+  <section class="profile-content section-wrap">
+    <div>
+      <p class="eyebrow">A little about Carol</p>
+      <h2>Building ideas.<br><em>Connecting details.</em></h2>
+      <p class="profile-bio">
+        Carol focuses on website development, coordinating project activities,
+        and ensuring that the different parts of the project work together.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="profile-detail-title">Focus areas</h3>
+      <div class="profile-tags">
+        <span>Web Development</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Project Coordination</span>
+      </div>
+      <div class="profile-project">
+        <span>Team contribution</span>
+        <a href="../index.html">Website Development ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile-contact section-wrap">
+    <p>Have a good idea? Contact Goodside Studio.</p>
+    <a href="mailto:goodsidestudio.hello@gmail.com">
+      Start a conversation ↗
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer section-wrap profile-footer">
+  <a class="wordmark footer-wordmark" href="../index.html">goodside®</a>
+  <p>Good work for a good side. © 2026</p>
+  <div class="footer-links">
+    <a href="../team.html">All team</a>
+    <a href="../index.html">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../js/data.js" defer></script>
+<script src="../js/profile.js" defer></script>
+<script src="../js/theme.js" defer></script>
+
+</body>
+</html>

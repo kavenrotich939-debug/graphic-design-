@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -13,36 +14,80 @@
   <script src="js/script.js" defer></script>
   <script src="js/theme.js" defer></script>
 </head>
+
 <body>
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Goodside Studio home"><span class="wordmark-icon" aria-hidden="true">g.</span><span>goodside<span class="wordmark-studio">®</span></span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+    <a class="wordmark" href="index.html" aria-label="Goodside Studio home">
+      <span class="wordmark-icon" aria-hidden="true">g.</span>
+      <span>goodside<span class="wordmark-studio">®</span></span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="about.html">About</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="team.html">Our team</a><a href="contact.html" aria-current="page">Contact</a><a class="nav-cta" href="portal.html">Client portal <span aria-hidden="true">↗</span></a><button class="site-theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark theme</button>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="services.html">Services</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="team.html">Our team</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="nav-cta" href="portal.html">Client portal <span aria-hidden="true">↗</span></a>
+      <button class="site-theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark theme</button>
     </nav>
   </header>
+
   <main>
     <section class="contact-section" id="quote">
       <div class="section-wrap section-pad contact-inner">
+
         <div class="contact-copy">
           <p class="eyebrow">Request a quote</p>
           <h1>Have a good<br><em>one in mind?</em></h1>
+
           <p>Tell us a little about it. We’ll get back to you in a couple of business days with real thoughts, not a template.</p>
-          <a class="contact-email" href="mailto:goodsidestudio.hello@gmail.com">goodsidestudio.hello@gmail.com <span>↗</span></a>
-          <a class="contact-email" href="tel:+254726208802">Call 0726 208 802 <span>↗</span></a>
-          <a class="contact-email" href="https://wa.me/254726208802" target="_blank" rel="noopener">Chat on WhatsApp <span>↗</span></a>
+
+          <a class="contact-email" href="mailto:goodsidestudio.hello@gmail.com">
+            goodsidestudio.hello@gmail.com <span>↗</span>
+          </a>
+
+          <a class="contact-email" href="https://wa.me/254728640628" target="_blank" rel="noopener noreferrer">
+            Kevine — Graphic Design <span>↗</span>
+          </a>
+
+          <a class="contact-email" href="https://wa.me/254789063431" target="_blank" rel="noopener noreferrer">
+            Mary — UI/UX & Front-End <span>↗</span>
+          </a>
+
+          <a class="contact-email" href="https://wa.me/254726208802" target="_blank" rel="noopener noreferrer">
+            Carol — Web Development <span>↗</span>
+          </a>
         </div>
+
         <form class="quote-form" id="quote-form" novalidate>
           <div class="form-row">
-            <label for="name">Your name <span>*</span><input id="name" name="name" autocomplete="name" placeholder="How should we call you?" minlength="2" required></label>
-            <label for="email">Email address <span>*</span><input id="email" name="email" type="email" autocomplete="email" placeholder="you@somewhere.com" required></label>
+            <label for="name">Your name <span>*</span>
+              <input id="name" name="name" autocomplete="name" placeholder="How should we call you?" minlength="2" required>
+            </label>
+
+            <label for="email">Email address <span>*</span>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@somewhere.com" required>
+            </label>
           </div>
-          <label for="phone">Phone number <span>*</span><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0712 345 678" aria-describedby="phone-hint" required></label>
+
+          <label for="phone">Phone number <span>*</span>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0712 345 678" aria-describedby="phone-hint" required>
+          </label>
+
           <p class="field-hint" id="phone-hint">Use a Kenyan number, for example 0712 345 678 or +254 712 345 678.</p>
+
           <fieldset class="service-picker">
             <legend>What kind of help do you need? <span>*</span></legend>
             <div id="service-options" data-loading></div>
           </fieldset>
+
           <div class="form-row">
             <label for="budget">Approximate budget
               <select id="budget" name="budget">
@@ -53,6 +98,7 @@
                 <option value="KSh 1,000,000+">KSh 1,000,000+</option>
               </select>
             </label>
+
             <label for="timeline">Ideal start
               <select id="timeline" name="timeline">
                 <option value="">Flexible / not sure</option>
@@ -63,28 +109,72 @@
               </select>
             </label>
           </div>
-          <label for="description">A bit about the project <span>*</span><textarea id="description" name="description" rows="3" placeholder="What are you dreaming up?" required></textarea></label>
-          <div class="estimate-row"><span>Estimated project minimum</span><strong id="estimate" aria-live="polite">Loading prices…</strong></div>
-          <button class="submit-button" type="submit">Prepare your quote request <span>↗</span></button>
+
+          <label for="description">A bit about the project <span>*</span>
+            <textarea id="description" name="description" rows="3" placeholder="What are you dreaming up?" required></textarea>
+          </label>
+
+          <div class="estimate-row">
+            <span>Estimated project minimum</span>
+            <strong id="estimate" aria-live="polite">Loading prices…</strong>
+          </div>
+
+          <button class="submit-button" type="submit">
+            Prepare your quote request <span>↗</span>
+          </button>
+
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
           <p class="form-footnote">* Required fields. This website prepares an email request; it does not store submissions online.</p>
         </form>
       </div>
     </section>
+
     <section class="contact-details section-wrap section-pad">
-      <div><p class="eyebrow">Contact us</p><h2>Let’s make<br><em>something good.</em></h2></div>
+      <div>
+        <p class="eyebrow">Contact us</p>
+        <h2>Let’s make<br><em>something good.</em></h2>
+      </div>
+
       <div class="contact-details-copy">
         <p>Have a question, a collaboration in mind, or just want to say hello? Our studio is always open to a good conversation.</p>
-        <a href="mailto:goodsidestudio.hello@gmail.com">goodsidestudio.hello@gmail.com <span>↗</span></a>
-        <a href="tel:+254726208802">Call 0726 208 802 <span>↗</span></a>
-        <a href="https://wa.me/254726208802" target="_blank" rel="noopener">WhatsApp Goodside Studio <span>↗</span></a>
+
+        <a href="mailto:goodsidestudio.hello@gmail.com">
+          goodsidestudio.hello@gmail.com <span>↗</span>
+        </a>
+
+        <a href="https://wa.me/254728640628" target="_blank" rel="noopener noreferrer">
+          Kevine — Graphic Design · 0728 640 628 <span>↗</span>
+        </a>
+
+        <a href="https://wa.me/254789063431" target="_blank" rel="noopener noreferrer">
+          Mary — UI/UX & Front-End · 0789 063 431 <span>↗</span>
+        </a>
+
+        <a href="https://wa.me/254726208802" target="_blank" rel="noopener noreferrer">
+          Carol — Web Development · 0726 208 802 <span>↗</span>
+        </a>
+
         <p class="contact-location">Nairobi, Kenya · Working everywhere</p>
       </div>
     </section>
   </main>
+
   <p class="data-error section-wrap" id="data-error" role="alert" hidden></p>
+
   <footer class="site-footer section-wrap">
-    <a class="wordmark footer-wordmark" href="index.html"><span class="wordmark-icon" aria-hidden="true">g.</span><span>goodside<span class="wordmark-studio">®</span></span></a><p>Good work for a good side. © <span id="year"></span></p><div class="footer-links"><a href="mailto:goodsidestudio.hello@gmail.com">Email</a><a href="portfolio.html">Portfolio</a><a href="index.html">Back to top ↑</a></div>
+    <a class="wordmark footer-wordmark" href="index.html">
+      <span class="wordmark-icon" aria-hidden="true">g.</span>
+      <span>goodside<span class="wordmark-studio">®</span></span>
+    </a>
+
+    <p>Good work for a good side. © <span id="year"></span></p>
+
+    <div class="footer-links">
+      <a href="mailto:goodsidestudio.hello@gmail.com">Email</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html">Back to top ↑</a>
+    </div>
   </footer>
 </body>
 </html>

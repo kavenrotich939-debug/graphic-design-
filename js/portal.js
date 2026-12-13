@@ -1,6 +1,6 @@
 const STORAGE_KEY = "goodside-client-portal";
 
-const seedProjects = [
+const seedProjects = [];
   {
     id: "GS-1048",
     title: "Brand identity",
@@ -140,7 +140,7 @@ function initPortal() {
       title: formData.get("title").trim(),
       service: formData.get("service"),
       status: "Submitted",
-      progress: 8,
+      progress: 0,
       deadline: "To be confirmed",
       details: formData.get("details").trim(),
       files,

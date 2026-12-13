@@ -79,7 +79,7 @@ window.goodsideData = {
         summary: "A lively identity system for a market connecting local growers and good food.",
         challenge: "Help a neighborhood food market feel welcoming, memorable, and rooted in the people who grow its produce.",
         approach: "A warm wordmark, playful market graphics, and a flexible visual system bring the growers and their good food to the front.",
-        creativeId: "alex-rivera",
+        creativeId: "kevine-rotich",
         gallery: ["Market identity", "Type and color", "In the market"],
         kicker: "GOOD FOOD\nGOOD MOOD",
         mark: "kinfolk",

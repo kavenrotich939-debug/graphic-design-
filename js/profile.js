@@ -97,7 +97,7 @@ function loadProfile() {
   projectLink.href = member.featuredHref;
   document.querySelector(".profile-contact p").textContent = member.contactText;
   document.querySelector(".profile-contact a").href =
-    `mailto:hello@goodside.studio?subject=${encodeURIComponent(`Hello ${member.name.split(" ")[0]}`)}`;
+  `https://mail.google.com/mail/?view=cm&fs=1&to=goodsidestudio.hello@gmail.com&su=${encodeURIComponent(`Hello ${member.name.split(" ")[0]}`)}`;
   document.querySelectorAll(".current-year").forEach((year) => {
     year.textContent = String(new Date().getFullYear());
   });

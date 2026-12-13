@@ -145,7 +145,7 @@ window.goodsideData = {
         summary: "A responsive digital guide helping people grow more, one patch at a time.",
         challenge: "Turn a wide range of practical growing advice into a guide people can navigate at home or outside in the garden.",
         approach: "A flexible editorial layout, clear topic groupings, and a nature-led visual language make the information easier to use.",
-        creativeId: "sam-patel",
+        creativeId: "carol-koech",
         gallery: ["Growing guide", "Editorial system", "Responsive experience"],
         mark: "field\nnotes®",
         submark: "A GROWING GUIDE\nTO GROWING THINGS"
@@ -161,7 +161,7 @@ window.goodsideData = {
         summary: "A sunny sun-care line designed for everyday outdoor rituals.",
         challenge: "Make sun care feel like an easy everyday ritual and help shoppers quickly understand each product.",
         approach: "Warm color, confident typography, and clear front-of-pack details give the range a friendly, consistent voice.",
-        creativeId: "taylor-nguyen",
+        creativeId: "mary-wangui",
         gallery: ["Sun-care range", "Clear product labels", "Everyday essentials"],
         mark: "sunday\nsupply",
         submark: "SUN CARE, SANS WORRY"
@@ -177,7 +177,7 @@ window.goodsideData = {
         summary: "A warm, flexible identity for a neighborhood place to gather.",
         challenge: "Give a new neighborhood home store a sense of belonging before its doors even open.",
         approach: "A soft typographic mark and a welcoming, adaptable identity system carry the feeling of home across every touchpoint.",
-        creativeId: "taylor-nguyen",
+        creativeId: "mary-wangui",
         gallery: ["Morrow identity", "A place to begin", "House and home"],
         kicker: "A PLACE TO BEGIN",
         mark: "morrow",

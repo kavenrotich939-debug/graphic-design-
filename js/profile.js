@@ -8,11 +8,13 @@ function createProfileTextElement(tagName, className, text) {
 
 function setProfileHeading(heading, text) {
   const [firstLine, ...rest] = text.split("\n");
+
   heading.replaceChildren(document.createTextNode(firstLine));
 
   if (rest.length) {
     const emphasized = document.createElement("em");
     emphasized.textContent = rest.join(" ");
+
     heading.append(document.createElement("br"), emphasized);
   }
 }
@@ -30,6 +32,7 @@ function renderMemberProjects(member, portfolio) {
 
   const heading = document.createElement("div");
   heading.className = "profile-work-heading";
+
   heading.append(
     createProfileTextElement("p", "eyebrow", "Selected collaborations"),
     createProfileTextElement(
@@ -60,8 +63,16 @@ function renderMemberProjects(member, portfolio) {
         `${category ? category.label : project.category} · ${project.year}`
       ),
       createProfileTextElement("strong", "", project.title),
-      createProfileTextElement("span", "profile-work-summary", project.summary),
-      createProfileTextElement("span", "profile-work-action", "Read case study ↗")
+      createProfileTextElement(
+        "span",
+        "profile-work-summary",
+        project.summary
+      ),
+      createProfileTextElement(
+        "span",
+        "profile-work-action",
+        "Read case study ↗"
+      )
     );
 
     grid.append(link);
@@ -74,8 +85,14 @@ function renderMemberProjects(member, portfolio) {
     .insertAdjacentElement("afterend", section);
 }
 
-function loadProfile() {
-  const siteData = window.goodsideData;
+async function loadProfile() {
+  const response = await fetch("../data/site-data.json");
+
+  if (!response.ok) {
+    throw new Error("Site data could not be loaded.");
+  }
+
+  const siteData = await response.json();
   const teamData = siteData && siteData.team;
 
   if (!teamData || !siteData.portfolio) {
@@ -123,13 +140,17 @@ function loadProfile() {
 
   const artwork = document.querySelector(".profile-art");
   artwork.className = `profile-art ${member.artClass}`;
+
   artwork.setAttribute(
     "aria-label",
     `Abstract portrait graphic for ${member.name}`
   );
 
-  document.querySelector(".profile-art-initials").textContent = member.initials;
-  document.querySelector(".profile-art-note").textContent = member.artNote;
+  document.querySelector(".profile-art-initials").textContent =
+    member.initials;
+
+  document.querySelector(".profile-art-note").textContent =
+    member.artNote;
 
   document.querySelector(".profile-art-index").textContent =
     `${String(memberIndex + 1).padStart(2, "0")} — ${String(teamData.members.length).padStart(2, "0")}`;
@@ -187,16 +208,15 @@ function loadProfile() {
   });
 }
 
-Promise.resolve()
-  .then(loadProfile)
-  .catch((error) => {
-    const message = document.createElement("p");
-    message.className = "profile-load-error section-wrap";
-    message.setAttribute("role", "alert");
-    message.textContent =
-      "We couldn’t load this profile. Please refresh the page or try again later.";
+loadProfile().catch((error) => {
+  const message = document.createElement("p");
+  message.className = "profile-load-error section-wrap";
+  message.setAttribute("role", "alert");
 
-    document.querySelector(".profile-main").prepend(message);
+  message.textContent =
+    "We couldn’t load this profile. Please refresh the page or try again later.";
 
-    console.error("Could not load the team member profile.", error);
-  });
+  document.querySelector(".profile-main").prepend(message);
+
+  console.error("Could not load the team member profile.", error);
+});

@@ -5,6 +5,7 @@ const FONT_SIZE_STORAGE_KEY = "goodside-font-size";
 const themeButtons = document.querySelectorAll("[data-theme-toggle]");
 const fontSizeButtons = document.querySelectorAll("[data-font-size]");
 
+// THEME SETTINGS
 function applySiteTheme(theme) {
   const isDark = theme === "dark";
 
@@ -20,9 +21,11 @@ function applySiteTheme(theme) {
   });
 }
 
-// Dark theme
-applySiteTheme(localStorage.getItem(THEME_STORAGE_KEY));
+// Start with the original Goodside light theme
+applySiteTheme("light");
+localStorage.setItem(THEME_STORAGE_KEY, "light");
 
+// Allow visitors to switch themes
 themeButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const theme =
@@ -33,7 +36,7 @@ themeButtons.forEach((button) => {
   });
 });
 
-// Text size controls
+// TEXT SIZE SETTINGS
 const FONT_SIZES = [14, 16, 18, 20, 22];
 const DEFAULT_FONT_SIZE = 16;
 
@@ -45,14 +48,17 @@ function applyFontSize(size) {
       "aria-pressed",
       String(
         (button.dataset.fontSize === "reset" && size === DEFAULT_FONT_SIZE) ||
-        (button.dataset.fontSize === "decrease" && size === FONT_SIZES[0]) ||
-        (button.dataset.fontSize === "increase" && size === FONT_SIZES[FONT_SIZES.length - 1])
+        (button.dataset.fontSize === "decrease" && size === 14) ||
+        (button.dataset.fontSize === "increase" && size === 22)
       )
     );
   });
 }
 
-let savedFontSize = Number(localStorage.getItem(FONT_SIZE_STORAGE_KEY));
+// Load saved text size
+let savedFontSize = Number(
+  localStorage.getItem(FONT_SIZE_STORAGE_KEY)
+);
 
 if (!FONT_SIZES.includes(savedFontSize)) {
   savedFontSize = DEFAULT_FONT_SIZE;
@@ -60,21 +66,19 @@ if (!FONT_SIZES.includes(savedFontSize)) {
 
 applyFontSize(savedFontSize);
 
+// Text size button actions
 fontSizeButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const currentSize = Number(
-      localStorage.getItem(FONT_SIZE_STORAGE_KEY)
-    ) || DEFAULT_FONT_SIZE;
+    const currentSize =
+      Number(localStorage.getItem(FONT_SIZE_STORAGE_KEY)) ||
+      DEFAULT_FONT_SIZE;
 
     let newSize = currentSize;
 
     if (button.dataset.fontSize === "increase") {
-      newSize = Math.min(
-        currentSize + 2,
-        FONT_SIZES[FONT_SIZES.length - 1]
-      );
+      newSize = Math.min(currentSize + 2, 22);
     } else if (button.dataset.fontSize === "decrease") {
-      newSize = Math.max(currentSize - 2, FONT_SIZES[0]);
+      newSize = Math.max(currentSize - 2, 14);
     } else if (button.dataset.fontSize === "reset") {
       newSize = DEFAULT_FONT_SIZE;
     }

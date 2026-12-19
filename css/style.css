@@ -1,29 +1,29 @@
-
 /* Accessibility text size controls */
 .text-size-controls {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .text-size-controls button {
-  min-width: 32px;
-  min-height: 32px;
+  min-width: 34px;
+  min-height: 34px;
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: transparent;
+  background: var(--paper);
   color: var(--ink);
-  font: 600 11px var(--sans);
+  font: 600 12px var(--sans);
   cursor: pointer;
-  transition: background .2s ease, color .2s ease;
+  transition: all .2s ease;
 }
 
 .text-size-controls button:hover,
 .text-size-controls button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--green);
+  color: var(--ink);
+  border-color: var(--green);
 }
 
 .text-size-controls button:focus-visible {
